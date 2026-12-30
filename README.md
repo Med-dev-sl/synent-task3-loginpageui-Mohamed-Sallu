@@ -121,6 +121,33 @@ login.addEventListener('login-submit', async (event) => {
 
 Calling `event.preventDefault()` in a listener suppresses the built-in demo notice shown when no auth handler is attached.
 
+## Deploying to Vercel
+
+Yes — this is a static site and deploys to Vercel without a server. `vercel.json` configures the build:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Other (`framework: null`) |
+| Build command | `npm run build` |
+| Output directory | `.` |
+| Install command | Default (`npm install`) |
+
+**Option 1 — Vercel dashboard**
+
+1. Push the repository to GitHub, GitLab, or Bitbucket.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected settings from `vercel.json`, then click **Deploy**.
+
+**Option 2 — Vercel CLI**
+
+```bash
+npm install -g vercel
+vercel          # preview deployment
+vercel --prod   # production deployment
+```
+
+No environment variables are required. `npm run build` bundles `src/` into `assets/app.js` during deployment; the generated bundle is also committed so `index.html` works locally without a build step.
+
 ## Accessibility
 
 - Semantic landmarks and heading hierarchy across shadow roots
