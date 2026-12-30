@@ -450,8 +450,8 @@
     _handleSubmit(event) {
       event.preventDefault();
       this._hideNotice();
-      const isValid = this._fields.every((field) => field.validate());
-      if (!isValid) {
+      const validationResults = this._fields.map((field) => field.validate());
+      if (validationResults.includes(false)) {
         const firstInvalidField = this._fields.find((field) => field.hasAttribute("error"));
         firstInvalidField?.focus({ preventScroll: true });
         return;
