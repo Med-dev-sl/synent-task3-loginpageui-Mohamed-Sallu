@@ -119,7 +119,7 @@ login.addEventListener('login-submit', async (event) => {
 });
 ```
 
-Calling `event.preventDefault()` in a listener suppresses the built-in demo notice shown when no auth handler is attached.
+Calling `event.preventDefault()` in a listener suppresses the demo notice for `login-submit` and `forgot-password`. `create-account` emits its event without showing any notice.
 
 ## Deploying to Vercel
 

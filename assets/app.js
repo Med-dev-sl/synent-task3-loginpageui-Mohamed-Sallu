@@ -473,7 +473,7 @@
     }
     _handleCreateAccount(event) {
       event.preventDefault();
-      this._emit("create-account", {}, "Account creation is not connected in this demo.");
+      this._emit("create-account", {});
     }
     _emit(name, detail, fallbackMessage) {
       this._hideNotice();
@@ -484,7 +484,7 @@
         cancelable: true
       });
       const notHandled = this.dispatchEvent(customEvent);
-      if (notHandled) {
+      if (notHandled && fallbackMessage) {
         this._showNotice(fallbackMessage);
       }
     }
