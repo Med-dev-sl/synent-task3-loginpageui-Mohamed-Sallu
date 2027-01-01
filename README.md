@@ -2,6 +2,16 @@
 
 A responsive, viewport-fitted login experience for **KAKEBO Water**, built with native Web Components, Shadow DOM, and design tokens. No UI framework or runtime dependencies.
 
+## Preview
+
+![KAKEBO Water login page on desktop](docs/screenshot.png)
+
+<p align="center">
+  <img src="docs/screenshot-mobile.png" alt="KAKEBO Water login page on mobile" width="300">
+</p>
+
+<p align="center"><sub>Desktop (1440×900) and mobile (390×844) previews.</sub></p>
+
 ## Quick start
 
 The repository ships with a prebuilt bundle (`assets/app.js`), so you can open `index.html` in a browser right away.
@@ -21,6 +31,13 @@ npm run dev       # build, then serve
 ```text
 .
 ├── index.html                         # Page shell: fonts, global CSS, bundle, <kakebo-login>
+├── vercel.json                        # Static deployment settings for Vercel
+├── package.json
+├── README.md
+├── PROJECT_REPORT.md                  # Engineering report: architecture, QA matrix, roadmap
+├── docs/
+│   ├── screenshot.png                 # Desktop preview (1440×900)
+│   └── screenshot-mobile.png          # Mobile preview (390×844)
 ├── assets/
 │   └── app.js                         # Generated bundle (do not edit by hand)
 ├── src/
@@ -38,8 +55,6 @@ npm run dev       # build, then serve
 │       ├── login-form/                # Form UI, validation, public custom events
 │       ├── form-field/                # Reusable labelled input (icon, errors, password toggle)
 │       └── ui-icon/                   # Inline SVG icon registry + renderer
-├── package.json
-└── README.md
 ```
 
 Each component folder contains its own `.js` (markup + behaviour) and `.css` (encapsulated styles). Component CSS is imported as text and adopted into that component's shadow root, so styles never leak between components. Shared values flow through CSS custom properties defined in `src/styles/tokens.css`.
@@ -147,6 +162,19 @@ vercel --prod   # production deployment
 ```
 
 No environment variables are required. `npm run build` bundles `src/` into `assets/app.js` during deployment; the generated bundle is also committed so `index.html` works locally without a build step.
+
+## Project report
+
+The full engineering report — objectives, design system, component architecture, viewport QA matrix, accessibility audit, security notes, and roadmap — is available in [PROJECT_REPORT.md](PROJECT_REPORT.md).
+
+| Metric | Result |
+| --- | --- |
+| Custom elements | 6 |
+| Runtime dependencies | 0 |
+| Source files | 18 (1,898 lines of JS/CSS) |
+| Production bundle | `assets/app.js`, 40.4 kB |
+| Lighthouse (local audit) | Accessibility 100 · Best Practices 100 |
+| Viewport fit | Verified from 360×640 mobile to 1440×900 desktop without page scroll |
 
 ## Accessibility
 
